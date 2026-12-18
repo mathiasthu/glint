@@ -255,6 +255,12 @@ final class OverlayView: NSView {
         let menu = NSMenu()
         menu.addItem(.sectionHeader(title: a == .copy ? "Copy As" : "Save As"))
         for i in formatItems(copy: a == .copy, then: { [weak self] in self?.perform(a) }) { menu.addItem(i) }
+        // The two arrows look alike, so the Copy one can save as well.
+        if a == .copy {
+            menu.addItem(.separator())
+            let folder = FileManager.default.displayName(atPath: Prefs.saveFolder.path)
+            menu.addItem(ActionItem("Save to \(folder)", on: false) { [weak self] in self?.perform(.save) })
+        }
         // Menus open below the overlay's usual level.
         let level = window.level
         window.level = NSWindow.Level(NSWindow.Level.popUpMenu.rawValue - 1)

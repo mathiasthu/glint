@@ -2,7 +2,7 @@
 # Builds and signs build/Glint.app. Needs only the Command Line Tools.
 set -euo pipefail
 cd "${0:A:h}/.."
-VERSION=1.2.0
+VERSION=1.2.1
 # Set GLINT_SIGN_ID to your own code signing certificate. Without one the app is signed ad hoc,
 # which works, but macOS asks for Screen Recording again after every build.
 SIGN_ID=${GLINT_SIGN_ID:-Nab Local Signing}

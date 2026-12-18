@@ -30,7 +30,7 @@ Blur never uses the pixels it covers, so nobody can work out the hidden text fro
 
 ## Formats
 
-Copy and Save each have their own format. Set them from the arrow beside each button, the menu bar or Settings.
+Copy and Save each have their own format. Set them from the arrow beside each button, the menu bar or Settings. The arrow beside Copy can also save the shot to your folder.
 
 - PNG, transparent background: a window keeps its rounded corners, with an optional shadow
 - PNG, screenshot only: exact size, square corners, nothing around it
