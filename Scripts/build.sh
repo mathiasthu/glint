@@ -43,6 +43,6 @@ cat > $APP/Contents/Info.plist <<PLIST
 PLIST
 codesign -f --options runtime -s "$SIGN_ID" $APP
 codesign --verify --strict $APP
-[[ "$(codesign -dv $APP 2>&1)" == *"(runtime)"* ]] || { echo "hardened runtime is missing"; exit 1; }
+[[ "$(codesign -dv $APP 2>&1)" == *flags=*runtime* ]] || { echo "hardened runtime is missing"; exit 1; }
 if strings - $APP/Contents/MacOS/Glint | grep -q -- --check-capture; then echo "test modes are in the app"; exit 1; fi
 echo "built $APP"
